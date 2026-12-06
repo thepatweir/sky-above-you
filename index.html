@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sky Above You</title>
+  <meta name="description" content="An ambient live view of the aircraft, satellite passes and aurora above you. No API keys.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-label="Ambient sky view: aircraft as moving dots, satellite passes as arcs, aurora as a glow along the north edge"></canvas>
+  <div id="tip" hidden></div>
+
+  <aside id="panel">
+    <header>
+      <h1>Sky Above You</h1>
+      <span id="clock"></span>
+    </header>
+
+    <section>
+      <h2>Location</h2>
+      <div id="loc-label" class="big">—</div>
+      <form id="loc-form" autocomplete="off">
+        <label>Lat <input id="lat" type="number" step="0.0001" min="-90" max="90" required></label>
+        <label>Lon <input id="lon" type="number" step="0.0001" min="-180" max="180" required></label>
+        <button type="submit">Set</button>
+        <button type="button" id="geo">Use my location</button>
+        <button type="button" id="van">Vancouver</button>
+      </form>
+      <div id="loc-note" class="muted"></div>
+    </section>
+
+    <section>
+      <h2><span class="dot ac"></span>Aircraft overhead</h2>
+      <div id="ac-main" class="big">—</div>
+      <div id="ac-near" class="muted"></div>
+      <div id="ac-status" class="status"></div>
+    </section>
+
+    <section>
+      <h2><span class="dot sat"></span>Satellite passes</h2>
+      <div id="sat-main" class="big">—</div>
+      <ul id="sat-list"></ul>
+      <div id="sat-status" class="status"></div>
+    </section>
+
+    <section>
+      <h2><span class="dot aur"></span>Aurora (30-min forecast)</h2>
+      <div id="aur-main" class="big">—</div>
+      <div id="aur-bar"><i id="aur-marker"></i></div>
+      <div id="aur-sub" class="muted"></div>
+      <div id="aur-status" class="status"></div>
+    </section>
+
+    <footer>
+      <div>Sources:
+        <a href="https://opensky-network.org/" target="_blank" rel="noopener">OpenSky Network</a> ·
+        <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a> +
+        <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a> ·
+        <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">NOAA SWPC</a>
+      </div>
+      <div class="muted">Aircraft: rings = distance (km). Satellites: rings = elevation. Aurora: glow along the north edge.</div>
+      <div class="muted"><a href="https://github.com/thepatweir/sky-above-you" target="_blank" rel="noopener">GitHub</a></div>
+    </footer>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/aircraft.js"></script>
+  <script src="js/satellites.js"></script>
+  <script src="js/aurora.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
